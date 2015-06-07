@@ -53,3 +53,6 @@ information of the neighbouring nodes so that we can quickly determine when one
 of them has died and hopefully more accurately determine when one is actually
 dead vs when the network is slow or the system is under high load.
 
+## June 6 2015 | Google Protocol buffers | Evan Wilde
+
+I've added the use of google protocol buffers to chord to make it easier to pass data from one node to another without me having to implement extra error checking. These simplify and condense any data that needs to be passed from one node to another down into a serialized binary form.
