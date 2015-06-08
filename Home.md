@@ -9,5 +9,8 @@ This will be a two-phase implementation. The first phase will be the implementat
 
 ## Modules
 
+### Hash Table
+The Chord Distributed Hash table uses hash tables to allow fast access to the data. We provide a simple interface with all forms of hash tables, whether local or distributed, allowing insertions, queries, and removals from the hash table.
+
 ### Heartbeat
 The heartbeat lies at the core of the algorithm, periodically resynchronizing a node with the Chord ring. The heartbeat helps to determine when a node has failed.
