@@ -57,6 +57,10 @@ dead vs when the network is slow or the system is under high load.
 
 I've added the use of google protocol buffers to chord to make it easier to pass data from one node to another without me having to implement extra error checking. These simplify and condense any data that needs to be passed from one node to another down into a serialized binary form.
 
-## June 7 2015 | Base Hash Table | Evan Wilde
+## June 7 2015 | Base HashTable | Evan Wilde
 
-I've added a hash table class to behave as the underlying requirements for the hash table. Chord will extend this hash table, but will also contain a hash table for actually storing the contents. The implementation of the hash table class separates the key and value, allowing any value to be stored at any key. The basic hash table stores the value at a key derived from the value. For fast, supported lookups, we are using the standard `unordered_map` container to hold the elements.
+I've added a hash table class to behave as the underlying requirements for the hash table. Chord will extend this hash table, but will also contain a hash table for actually storing the contents. The implementation of the hashtable class separates the key and value, allowing any value to be stored at any key. The basic hash table stores the value at a key derived from the value. For fast, supported lookups, we are using the standard `unordered_map` container to hold the elements.
+
+## June 8 2015 | Started working on the request handler | Evan Wilde
+
+I began implementing a simple multi-threaded request handler which will be able to handle and process the various request packets moving through the systems asynchronously. This will allow the system to service more packets if the Chord ring gets large. Most of the contents of the Chord class have been replaced and re-implemented.
