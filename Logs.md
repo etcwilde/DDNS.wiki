@@ -64,3 +64,11 @@ I've added a hash table class to behave as the underlying requirements for the h
 ## June 8 2015 | Started working on the request handler | Evan Wilde
 
 I began implementing a simple multi-threaded request handler which will be able to handle and process the various request packets moving through the systems asynchronously. This will allow the system to service more packets if the Chord ring gets large. Most of the contents of the Chord class have been replaced and re-implemented.
+
+## June 9 2015 | Request Handling and class design | Evan Wilde
+
+In the main hashtable class, the distributed hash table and local hash table organization has been separated to better describe the requirements of each table. Basic message passing within chord was established.
+
+## June 16 - 18 2015 | Node Joining | Evan Wilde
+
+Over the course of the three days, the system was set up to establish the chord ring. At this point, the ring is able to establish itself and recognizes when there is a hash collision between nodes.
