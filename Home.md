@@ -14,6 +14,8 @@ The issue is the same with the most online services. The IP address must be reso
 ### Current Progress
 We current have implemented node joining and querying a node to ensure that it is still alive. A node can find where it should sit in the chord ring, and is able to determine when its successor dies. What it does when the successor dies is still in the works. Currently, we store a previous successor, so when our successor dies we try to connect back to that. This method has issues and will be replaced later. We are planning on using the heartbeat to tell a node what a suspected predecessor is. If the predecessor is not set, a heartbeat will immediately set it. If the node receives a heartbeat from a node that is between it and its predecessor, it will replace the predecessor. Otherwise, it will send back the IP and port number of its predecessor, which will allow the node to eventually (in linear time) find who is its correct successor and predecessor. We may also be able to use the finger table once that is implemented.
 
+As the project grows, the implementation is straying further away from the idea of Chord as a normal hash table and more toward a distributed DNS using concepts from Chord as the underlying mechanism for locating a computer. This is simplifying the implementation though, as I don't have to worry about keeping it as general.
+
 ## Modules
 
 ### Hash Table
