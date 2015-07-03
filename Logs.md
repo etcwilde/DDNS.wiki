@@ -76,3 +76,7 @@ Over the course of the three days, the system was set up to establish the chord 
 ## June 19 2015 | Node Failure Stage 1 | Evan Wilde
 
 The predecessor node can determine when its successor has failed and disconnect from it. Right now I'm simply storing each nodes previous connection and if it is possible for it to revert to that node, it will after death. If not, well, I don't handle that yet. Also, if there was never a successor node, it also doesn't really know what to do with that and leads to all kinds of issues. That will be fixed later though. It is possible now for me to use the heart beat pings to determine who is my successor. How I'm planning on going about this is by sending a ping out to a node. If it is my predecessor, cool I'll set some flag, if not I'll send back my current predecessor's ID, IP, and port, and the node that though it was my predecessor will be able to use that to try to connect with my predecessor. Then that will continue until the lost node finds its place in life. With that, I'll be able to get back to the algorithm as described in the paper.
+
+## June 28, 29 2015 | Socket-level hostname resolution and logging platform | Evan Wilde
+
+I have added hostname resolution to allow the usage of names like "localhost" rather than forcing users to provide an ip address. I've also added a simple logging interface, which allows messages to be written to a file when an event occurs. The date and time are recorded as well, providing information about the ordering of events.
