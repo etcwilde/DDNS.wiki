@@ -80,3 +80,22 @@ The predecessor node can determine when its successor has failed and disconnect 
 ## June 28, 29 2015 | Socket-level hostname resolution and logging platform | Evan Wilde
 
 I have added hostname resolution to allow the usage of names like "localhost" rather than forcing users to provide an ip address. I've also added a simple logging interface, which allows messages to be written to a file when an event occurs. The date and time are recorded as well, providing information about the ordering of events.
+
+## July 3 2015 | Added Logging and starting DNS Resolution
+
+The logging module appends strings to a file. It prepends the time and date to each line, making it easier to figure out what is happening in the system.
+
+This is also the date we started working on performing the actual get requests.
+
+## July 14 | System Relaxation
+
+We are relaxing the requirements of the system, making implementation much simpler. We are still using the general concept of Chord, mixed with a distributed circularly linked list. 
+
+I've been having issues with the Google protocol buffers leaving out pieces of the data. I will be looking into using Capt'n Proto, Flatbuffers, or another protocol replacement.
+
+## July 15 2015 | Changing Protocols... Or maybe not
+
+I've spend the day trying to migrate from Protocol Buffers to Capt'n Proto or Google FlatBuffers.
+This hasn't been very successful.
+
+I found a small bug in my socket wrapper which caused null termination to take effect when reading from the buffer into the string. It is handled correctly now, and the Google Protocol buffers appear to be working, so I've reverted a bunch of code.
