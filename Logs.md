@@ -93,9 +93,12 @@ We are relaxing the requirements of the system, making implementation much simpl
 
 I've been having issues with the Google protocol buffers leaving out pieces of the data. I will be looking into using Capt'n Proto, Flatbuffers, or another protocol replacement.
 
-## July 15 2015 | Changing Protocols... Or maybe not
+## July 15 2015 | Changing Protocols... Or maybe not | Working Code
 
 I've spend the day trying to migrate from Protocol Buffers to Capt'n Proto or Google FlatBuffers.
 This hasn't been very successful.
 
 I found a small bug in my socket wrapper which caused null termination to take effect when reading from the buffer into the string. It is handled correctly now, and the Google Protocol buffers appear to be working, so I've reverted a bunch of code.
+
+I also managed to get everything kind of working under perfect conditions. If a node fails, the whole system dies, but when everything is working, queries are made and it works quite well.
+The current design of the system doesn't scale very well, with O(n) hops to make a lookup. If I have enough time to figure out the finger table, this number can be brought down to O(log n) hops per lookup. Far more work is needed to ensure that the system is durable and reliable though.
